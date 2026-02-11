@@ -1,0 +1,19 @@
+networks:
+  traefik_network:
+    external: true
+
+services:
+  valentine:
+    build: .
+    container_name: valentine-app
+    restart: unless-stopped
+    image: valentine-app
+    networks:
+      - traefik_network
+    expose:
+      - "3000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.valentine.entrypoints=https
+      - traefik.http.routers.valentine.rule=Host(`valentine.dai.swisspotter.ch`)
+      - traefik.http.services.valentine.loadbalancer.server.port=3000
