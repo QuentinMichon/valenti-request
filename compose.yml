@@ -4,10 +4,9 @@ networks:
 
 services:
   valentine:
-    build: .
     container_name: valentine-app
     restart: unless-stopped
-    image: valentine-app
+    image: ghcr.io/quentinmichon/valentine-app
     networks:
       - traefik_network
     expose:
